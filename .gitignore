@@ -1,20 +1,28 @@
+# Dependencies
 node_modules/
+.pnpm-store/
+.yarn/
+.pnp.*
+
+# Editors
 .idea/
 .vscode/
-.pnpm-store/
 
-# dotenv environment variable files
+# Environment variables
 .env
-.env.development.local
-.env.test.local
-.env.production.local
 .env.local
+.env.*.local
 
 # Logs
-logs
+logs/
 *.log
 npm-debug.log*
-lerna-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 .pnpm-debug.log*
+lerna-debug.log*
 
+# OS
 .DS_Store
+Thumbs.db
