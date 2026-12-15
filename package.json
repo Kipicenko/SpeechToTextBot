@@ -16,8 +16,5 @@
     "dotenv": "^16.4.5",
     "pretty-ms": "^9.0.0"
   },
-  "devDependencies": {
-    "rimraf": "^5.0.7"
-  },
-  "packageManager": "yarn@4.2.2"
+  "packageManager": "pnpm@12.29.0"
 }

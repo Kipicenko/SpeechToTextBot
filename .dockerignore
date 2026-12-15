@@ -1,11 +1,10 @@
 .git/
 .idea/
 .vscode/
-.yarn/
+.pnpm-store/
 node_modules/
-.pnp.*
-.env.example
 .env
+.env.*
 .gitignore
 Dockerfile
 .dockerignore

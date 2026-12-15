@@ -1,13 +1,17 @@
-FROM node:20-alpine
+FROM node:26-alpine AS dependencies
 
 WORKDIR /app
 
-EXPOSE 80
+COPY package.json pnpm-lock.yaml ./
+RUN npm install --global "$(node -p 'require("./package.json").packageManager')" \
+    && pnpm install --prod --frozen-lockfile
 
-COPY package.json yarn.lock .yarnrc.yml ./
+FROM node:26-alpine
+WORKDIR /app
 
-RUN corepack enable && yarn install
+COPY --from=dependencies /app/node_modules ./node_modules
+COPY package.json ./
+COPY src ./src
 
-COPY . .
-
-CMD ["yarn", "start"]
+USER node
+CMD ["node", "src/bot.js"]
