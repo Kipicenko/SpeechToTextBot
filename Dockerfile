@@ -2,9 +2,10 @@ FROM node:26-alpine AS dependencies
 
 WORKDIR /app
 
+RUN npm install --global corepack@0.37.0 && corepack enable pnpm
+
 COPY package.json pnpm-lock.yaml ./
-RUN npm install --global "$(node -p 'require("./package.json").packageManager')" \
-    && pnpm install --prod --frozen-lockfile
+RUN pnpm install --prod --frozen-lockfile
 
 FROM node:26-alpine
 WORKDIR /app
